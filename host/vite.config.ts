@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { federation } from '@module-federation/vite'
+import topLevelAwait from 'vite-plugin-top-level-await'
 
 export default defineConfig({
   plugins: [
@@ -19,6 +20,10 @@ export default defineConfig({
       filename: 'remoteEntry.js',
       shared: ['react', 'react-dom'],
       hostInitInjectLocation: 'html',
+    }),
+    topLevelAwait({
+      promiseExportName: "__tla",
+      promiseImportName: i => `__tla_${i}`
     }),
   ],
   server: {

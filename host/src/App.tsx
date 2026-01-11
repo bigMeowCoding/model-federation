@@ -1,6 +1,9 @@
-import { Suspense, lazy } from 'react'
+import { Suspense, lazy } from "react";
+import {add} from "remote/utils";
 
-const RemoteButton = lazy(() => import('remote/RemoteButton'))
+const RemoteButton = lazy(() => import("remote/RemoteButton"));
+
+console.log(add(1, 2));
 
 function App() {
   return (
@@ -10,7 +13,7 @@ function App() {
         <RemoteButton />
       </Suspense>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
