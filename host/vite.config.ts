@@ -16,6 +16,13 @@ export default defineConfig({
           entryGlobalName: 'remote',
           shareScope: 'default',
         },
+        remoteB: {
+          type: 'module',
+          name: 'remoteB',
+          entry: 'http://localhost:5175/remoteEntry.js',
+          entryGlobalName: 'remoteB',
+          shareScope: 'default',
+        },
       },
       filename: 'remoteEntry.js',
       shared: ['react', 'react-dom'],

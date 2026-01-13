@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev:all": "bash -c 'cd remote && npm install && npm run dev & cd host && npm install && npm run dev & wait'",
+    "dev:all": "bash -c 'cd remote && npm install && npm run dev & cd remote-b && npm install && npm run dev & cd host && npm install && npm run dev & wait'",
     "start": "npm run dev:all"
   },
   "keywords": [],

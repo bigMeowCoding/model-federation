@@ -3,6 +3,8 @@ import ReactDOM from 'react-dom/client'
 import RemoteButton from './RemoteButton'
 import RemoteInfo from './RemoteInfo'
 import App from './App'
+import RemoteHome from './RemoteHome'
+import RemoteNotice from './RemoteNotice'
 
 export async function bootstrap() {}
 
@@ -15,6 +17,10 @@ export async function mount() {
     root.render(<RemoteButton />)
   } else if (path.startsWith('/audit')) {
     root.render(<RemoteInfo />)
+  } else if (path.startsWith('/wel/index')) {
+    root.render(<RemoteHome />)
+  } else if (path.startsWith('/wel/notice')) {
+    root.render(<RemoteNotice />)
   } else {
     root.render(<App />)
   }
@@ -26,4 +32,3 @@ export async function unmount() {
   // React 18 不支持通过 root 获取已存在的实例，这里简单清空容器
   container.innerHTML = ''
 }
-

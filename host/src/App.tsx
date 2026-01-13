@@ -20,39 +20,25 @@ export default function App() {
 
   useEffect(() => {
     apps.forEach((cfg) => {
-      if (cfg.appCode === "remote1") {
-        registerApplication({
-          name: cfg.appCode,
-          app: async () => {
-            return (await import("remote/mfeApp")) as {
+      registerApplication({
+        name: cfg.appCode,
+        app: async () => {
+          if (cfg.appCode === "remote2") {
+            return (await import("remoteB/mfeApp")) as {
               bootstrap: () => Promise<void>;
               mount: () => Promise<void>;
               unmount: () => Promise<void>;
             };
-          },
-          activeWhen: (path: string) =>
-            cfg.routes.some((r: string) => path.startsWith(r)),
-        });
-      } else {
-        registerApplication({
-          name: cfg.appCode,
-          app: async () => ({
-            bootstrap: async () => {},
-            mount: async () => {
-              const el = document.getElementById("subapp-root");
-              if (el) {
-                el.innerHTML = `<div style="padding:24px"><h2>${cfg.name}</h2><p>这是 Host 内的页面（${cfg.code}）。</p></div>`;
-              }
-            },
-            unmount: async () => {
-              const el = document.getElementById("subapp-root");
-              if (el) el.innerHTML = "";
-            },
-          }),
-          activeWhen: (path: string) =>
-            cfg.routes.some((r: string) => path.startsWith(r)),
-        });
-      }
+          }
+          return (await import("remote/mfeApp")) as {
+            bootstrap: () => Promise<void>;
+            mount: () => Promise<void>;
+            unmount: () => Promise<void>;
+          };
+        },
+        activeWhen: (path: string) =>
+          cfg.routes.some((r: string) => path.startsWith(r)),
+      });
     });
     start();
   }, [apps]);
