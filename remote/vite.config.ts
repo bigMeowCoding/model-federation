@@ -12,6 +12,9 @@ export default defineConfig({
       exposes: {
         './RemoteButton': './src/RemoteButton.tsx',
         './utils': './src/utils.ts',
+        './App': './src/App.tsx',
+        './RemoteInfo': './src/RemoteInfo.tsx',
+        './mfeApp': './src/mfeApp.tsx',
       },
       shared: ['react', 'react-dom'],
     }),

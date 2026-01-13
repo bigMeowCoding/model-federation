@@ -1,0 +1,16 @@
+{
+  "apps": [
+    {
+      "appCode": "remote1",
+      "name": "食安管理",
+      "code": "period",
+      "routes": ["/period", "/audit"]
+    },
+    {
+      "appCode": "remote2",
+      "name": "首页",
+      "code": "home",
+      "routes": ["/wel/index", "/wel/notice"]
+    }
+  ]
+}
